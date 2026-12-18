@@ -1,0 +1,49 @@
+{
+  "services": [
+    {
+      "id": "demo_service",
+      "name": "示例服务",
+      "kind": "persist",
+      "port": "9000",
+      "order": 1,
+      "color": "#22b07d",
+      "url": "http://127.0.0.1:9000/",
+      "tag": "独立启停 · 一键开关",
+      "desc": "示例服务描述 · 零依赖 · 不占显存",
+      "project": "配套项目说明占位",
+      "start": "ssh example-server 'bash /opt/local-ai/demo/start.sh'",
+      "stop": "ssh example-server 'bash /opt/local-ai/demo/stop.sh'",
+      "status": "ssh example-server 'bash /opt/local-ai/demo/status.sh'"
+    },
+    {
+      "id": "qwen_model",
+      "name": "Qwen Coder 7B",
+      "kind": "bundle",
+      "port": "8080",
+      "order": 2,
+      "color": "#4f8cff",
+      "url": "http://127.0.0.1:8080/",
+      "tag": "模型方案 · 一键启动并切换",
+      "desc": "本地模型方案示例 · OpenAI 兼容 API · 显存约 6.5G",
+      "project": "配套项目：Agent / Tool Proxy 占位",
+      "start": "ssh example-server 'bash /opt/local-ai/model_ctl.sh start qwen'",
+      "stop": "ssh example-server 'bash /opt/local-ai/model_ctl.sh stopall'",
+      "status": "ssh example-server 'bash /opt/local-ai/model_ctl.sh status'"
+    },
+    {
+      "id": "ollama_model",
+      "name": "Ollama 通用模型",
+      "kind": "bundle",
+      "port": "11434",
+      "order": 3,
+      "color": "#f0902b",
+      "url": "http://127.0.0.1:11434/",
+      "tag": "纯模型加载 · 一键启动并切换",
+      "desc": "Ollama 模型方案示例 · 供 API 调用",
+      "project": "无独立前端占位",
+      "start": "ssh example-server 'bash /opt/local-ai/model_ctl.sh start ollama'",
+      "stop": "ssh example-server 'bash /opt/local-ai/model_ctl.sh stopall'",
+      "status": "ssh example-server 'bash /opt/local-ai/model_ctl.sh status'"
+    }
+  ]
+}
